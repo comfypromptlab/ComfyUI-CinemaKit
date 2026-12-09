@@ -16,3 +16,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.part.mp4
+
+# built by `comfy node publish`
+node.zip

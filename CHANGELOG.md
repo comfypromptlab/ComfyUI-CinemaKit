@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-09)
+
+No change to the nodes.
+
+- Listed in the Comfy Registry as `comfyui-cinemakit`, with an icon.
+- Install section now leads with the Registry command.
+- The release-check script no longer puts two statements on one line.
+
 ## 1.0.0 (2026-12-08)
 
 First public version.

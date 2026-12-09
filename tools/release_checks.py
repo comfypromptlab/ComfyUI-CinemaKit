@@ -101,7 +101,8 @@ def sha(path):
 
 tmp = tempfile.TemporaryDirectory()
 T = Path(tmp.name)
-out = T / "output"; out.mkdir()
+out = T / "output"
+out.mkdir()
 real_out = nodes.folder_paths.get_output_directory
 nodes.folder_paths.get_output_directory = lambda: str(out)
 proc = psutil.Process() if psutil else None
@@ -192,9 +193,12 @@ check("video", "long take; source vs preview frame counts are distinct", long_cl
 
 def corrupt():
     good = Path(write(T / "g.mp4", frames(24, 320, 180))).read_bytes()
-    bad = T / "truncated.mp4"; bad.write_bytes(good[: len(good) // 3])
-    junk = T / "junk.mp4"; junk.write_bytes(os.urandom(4096))
-    text = T / "text.mp4"; text.write_text("this is not a video")
+    bad = T / "truncated.mp4"
+    bad.write_bytes(good[: len(good) // 3])
+    junk = T / "junk.mp4"
+    junk.write_bytes(os.urandom(4096))
+    text = T / "text.mp4"
+    text.write_text("this is not a video")
     msgs = []
     for p in (bad, junk, text):
         try:
@@ -209,7 +213,8 @@ check("video", "corrupted / not-a-video files raise a clear error", corrupt)
 def other_codec():
     p = T / "mpeg4.avi"
     with av.open(str(p), "w") as box:
-        v = box.add_stream("mpeg4", rate=24); v.width, v.height, v.pix_fmt = 320, 180, "yuv420p"
+        v = box.add_stream("mpeg4", rate=24)
+        v.width, v.height, v.pix_fmt = 320, 180, "yuv420p"
         for i, f in enumerate(frames(24, 320, 180)):
             fr = av.VideoFrame.from_ndarray(f, format="rgb24")
             for pk in v.encode(fr): box.mux(pk)
@@ -286,7 +291,8 @@ def silent_source():
     s = write(T / "nosound.mp4", frames(72, 320, 180))
     r = compare(s, export="e4", unique_id="x2", sound_cues=cues, sounds_to_output=True)
     f = out / r["ui"]["cinemakit_exported"][0]
-    i = ffinfo(f); a = audio_of(f)
+    i = ffinfo(f)
+    a = audio_of(f)
     onset = np.argmax(np.abs(a) > 0.05) / 48000
     assert i["acodec"] == "aac" and abs(onset - 2.0) < 0.04, (i, onset)
     return f"a silent take gains a sound track; cue at {onset:.3f} s"
@@ -307,13 +313,16 @@ check("export", "invalid destination gives an error, not a silent success", bad_
 # ------------------------------------------------------------ audio inputs
 def user_sounds():
     lib = nodes.library
-    folder = T / "mine"; (folder / "fx").mkdir(parents=True)
+    folder = T / "mine"
+    (folder / "fx").mkdir(parents=True)
     import wave as W
     def tone(path, rate, ch, secs=0.5):
         t = np.arange(int(rate * secs)) / rate
         x = (0.5 * np.sin(2 * np.pi * 880 * t) * 32767).astype("<i2")
         with W.open(str(path), "wb") as w:
-            w.setnchannels(ch); w.setsampwidth(2); w.setframerate(rate)
+            w.setnchannels(ch)
+            w.setsampwidth(2)
+            w.setframerate(rate)
             w.writeframes(np.repeat(x, ch).tobytes())
     tone(folder / "fx" / "mono22k.wav", 22050, 1)
     tone(folder / "fx" / "stereo44k.wav", 44100, 2)
@@ -363,7 +372,8 @@ def repeated():
     if not proc: return ("NOT TESTED", "psutil not installed")
     p = made["landscape 1920x1080"]
     folder = Path(nodes.folder_paths.get_temp_directory()) / "cinemakit"
-    compare(p, p, unique_id="r1"); gc.collect()
+    compare(p, p, unique_id="r1")
+    gc.collect()
     r0, h0, t0 = proc.memory_info().rss, proc.num_handles(), proc.num_threads()
     f0 = len(list(folder.glob("*")))
     peak = r0
@@ -385,7 +395,9 @@ check("resources", "repeated runs: memory, handles, temp files", repeated)
 def four_big():
     if not proc: return ("NOT TESTED", "psutil not installed")
     p = write(T / "big.mp4", frames(240, 1920, 1080), fps=24, audio="tone")
-    gc.collect(); r0 = proc.memory_info().rss; t = time.time()
+    gc.collect()
+    r0 = proc.memory_info().rss
+    t = time.time()
     compare(p, p, p, p, unique_id="r2")
     return f"4 takes of 1080p x 10 s: {time.time()-t:.1f} s, RAM after {proc.memory_info().rss/1048576:.0f} MB (was {r0/1048576:.0f}), temp folder {sum(f.stat().st_size for f in (Path(nodes.folder_paths.get_temp_directory())/'cinemakit').glob('*'))/1048576:.0f} MB"
 check("resources", "four 1080p takes at once (CPU only)", four_big)

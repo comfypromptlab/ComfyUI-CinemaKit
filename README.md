@@ -132,7 +132,15 @@ shots with the same colors.
 
 ## Install
 
-CinemaKit is not in ComfyUI Manager's list yet. Install it by hand:
+CinemaKit is in the [Comfy Registry](https://registry.comfy.org/publishers/comfypromptlab/nodes/comfyui-cinemakit)
+as `comfyui-cinemakit`. With the Comfy command line:
+
+```
+comfy node install comfyui-cinemakit
+```
+
+Or search for **CinemaKit** in ComfyUI Manager once the Registry has
+finished reviewing the current version. Or install it by hand:
 
 ```
 cd ComfyUI/custom_nodes

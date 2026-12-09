@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from cinemakit import media, meta, quality, rescue, scenes, signals  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 VIDEO = (".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v", ".gif", ".webp")
 ROOTS: list[str] = []
 NOTE = ("These are measurements, not a judgment of the performance or the "
