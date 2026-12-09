@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in CinemaKit does not work or gives a wrong result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a security problem, do not file an issue. See SECURITY.md.
+  - type: input
+    id: comfyui
+    attributes: {label: ComfyUI version, placeholder: "0.39.2"}
+    validations: {required: true}
+  - type: input
+    id: os
+    attributes: {label: Operating system and browser, placeholder: "Windows 11, Edge"}
+    validations: {required: true}
+  - type: dropdown
+    id: node
+    attributes:
+      label: Which part
+      options: [Take Compare, Sounds and mixer, Export video, Sign-in, Quality Inspector, Take Rescue, Scene Detector, Assistant script, Install]
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: What you did, description: Steps to see the problem.}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes: {label: What happened and what you expected}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes: {label: Anything from the ComfyUI log or the browser console, render: text}

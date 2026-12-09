@@ -1,0 +1,2 @@
+# CinemaKit needs only what ComfyUI already installs: av (PyAV), numpy,
+# Pillow and torch. Nothing is added to your environment.

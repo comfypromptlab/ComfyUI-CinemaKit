@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-cinemakit"
+description = "Free, open-source video review, quality inspection and audio finishing for ComfyUI: compare up to four takes in exact frame sync, find defects, add sound, export. No model, no API key."
+version = "1.0.0"
+license = { file = "LICENSE" }
+classifiers = ["License :: OSI Approved :: GNU General Public License v3 (GPLv3)", "Operating System :: Microsoft :: Windows"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/comfypromptlab/ComfyUI-CinemaKit"
+Homepage = "https://comfypromptlab.com"
+"Bug Tracker" = "https://github.com/comfypromptlab/ComfyUI-CinemaKit/issues"
+
+[tool.comfy]
+PublisherId = "comfypromptlab"
+DisplayName = "CinemaKit"
+Icon = ""

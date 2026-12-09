@@ -1,0 +1,988 @@
+{
+  "id": "57a8339f-4a95-49f3-a9e7-379bed7b016b",
+  "revision": 0,
+  "last_node_id": 9,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        100,
+        130
+      ],
+      "size": [
+        282.798828125,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "take_1.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "take_1.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CinemaKitTakeCompare",
+      "pos": [
+        482.798828125,
+        130
+      ],
+      "size": [
+        1280,
+        1180
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "take_1",
+          "name": "take_1",
+          "type": "VIDEO",
+          "link": 13
+        },
+        {
+          "localized_name": "take_2",
+          "name": "take_2",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "localized_name": "take_3",
+          "name": "take_3",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "localized_name": "take_4",
+          "name": "take_4",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": null
+        },
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "selected_take",
+          "name": "selected_take",
+          "type": "INT",
+          "widget": {
+            "name": "selected_take"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preview_width",
+          "name": "preview_width",
+          "type": "INT",
+          "widget": {
+            "name": "preview_width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "max_frames",
+          "name": "max_frames",
+          "type": "INT",
+          "widget": {
+            "name": "max_frames"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "inspect",
+          "name": "inspect",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "inspect"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audio_to_output",
+          "name": "audio_to_output",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "audio_to_output"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "marked_region",
+          "name": "marked_region",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "marked_region"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "audio_offset",
+          "name": "audio_offset",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "audio_offset"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "output_exposure",
+          "name": "output_exposure",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "output_exposure"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "output_gamma",
+          "name": "output_gamma",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "output_gamma"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "selected",
+          "name": "selected",
+          "type": "VIDEO",
+          "links": null
+        },
+        {
+          "localized_name": "take_number",
+          "name": "take_number",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "localized_name": "region_mask",
+          "name": "region_mask",
+          "type": "MASK",
+          "links": [
+            17,
+            20,
+            23
+          ]
+        },
+        {
+          "localized_name": "region_frame",
+          "name": "region_frame",
+          "type": "IMAGE",
+          "links": [
+            14,
+            15,
+            19,
+            21
+          ]
+        },
+        {
+          "localized_name": "region_mask_per_frame",
+          "name": "region_mask_per_frame",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CinemaKitTakeCompare"
+      },
+      "widgets_values": [
+        1,
+        640,
+        300,
+        true,
+        false,
+        "",
+        0,
+        0,
+        1,
+        ""
+      ],
+      "widgets_values_named": {
+        "selected_take": 1,
+        "preview_width": 640,
+        "max_frames": 300,
+        "inspect": true,
+        "audio_to_output": false,
+        "marked_region": "",
+        "audio_offset": 0,
+        "output_exposure": 0,
+        "output_gamma": 1,
+        "cinemakit_player": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "GeminiNanoBanana2",
+      "pos": [
+        1862.798828125,
+        130
+      ],
+      "size": [
+        400,
+        350
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "localized_name": "files",
+          "name": "files",
+          "shape": 7,
+          "type": "GEMINI_INPUT_FILES",
+          "link": null
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "aspect_ratio",
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "widget": {
+            "name": "aspect_ratio"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resolution",
+          "name": "resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "response_modalities",
+          "name": "response_modalities",
+          "type": "COMBO",
+          "widget": {
+            "name": "response_modalities"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "thinking_level",
+          "name": "thinking_level",
+          "type": "COMBO",
+          "widget": {
+            "name": "thinking_level"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "system_prompt",
+          "name": "system_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "system_prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16
+          ]
+        },
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "localized_name": "thought_image",
+          "name": "thought_image",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GeminiNanoBanana2"
+      },
+      "widgets_values": [
+        "Fix the hand inside the marked area so it has natural, correct anatomy. Keep everything else exactly as it is.",
+        "Nano Banana 2 (Gemini 3.1 Flash Image)",
+        42,
+        "randomize",
+        "auto",
+        "1K",
+        "IMAGE",
+        "MINIMAL",
+        "You are an expert image-generation engine. You must ALWAYS produce an image.\nInterpret all user input—regardless of format, intent, or abstraction—as literal visual directives for image composition.\nIf a prompt is conversational or lacks specific visual details, you must creatively invent a concrete visual scenario that depicts the concept.\nPrioritize generating the visual representation above any text, formatting, or conversational requests."
+      ],
+      "widgets_values_named": {
+        "prompt": "Fix the hand inside the marked area so it has natural, correct anatomy. Keep everything else exactly as it is.",
+        "model": "Nano Banana 2 (Gemini 3.1 Flash Image)",
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "aspect_ratio": "auto",
+        "resolution": "1K",
+        "response_modalities": "IMAGE",
+        "thinking_level": "MINIMAL",
+        "system_prompt": "You are an expert image-generation engine. You must ALWAYS produce an image.\nInterpret all user input—regardless of format, intent, or abstraction—as literal visual directives for image composition.\nIf a prompt is conversational or lacks specific visual details, you must creatively invent a concrete visual scenario that depicts the concept.\nPrioritize generating the visual representation above any text, formatting, or conversational requests."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2362.798828125,
+        130
+      ],
+      "size": [
+        271.64609375,
+        146
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "destination",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 17
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resize_source",
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "resize_source"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "SaveImage",
+      "pos": [
+        2734.444921875,
+        130
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 18
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "CinemaKit/fixed_frame_nano_banana"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "CinemaKit/fixed_frame_nano_banana"
+      }
+    },
+    {
+      "id": 6,
+      "type": "OpenAIGPTImage1",
+      "pos": [
+        1862.798828125,
+        610
+      ],
+      "size": [
+        400,
+        324
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 20
+        },
+        {
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "quality",
+          "name": "quality",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "background",
+          "name": "background",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "size",
+          "name": "size",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "size"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "n",
+          "name": "n",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "n"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "model",
+          "name": "model",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "custom_width",
+          "name": "custom_width",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "custom_width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "custom_height",
+          "name": "custom_height",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "custom_height"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "OpenAIGPTImage1"
+      },
+      "widgets_values": [
+        "Fix the hand inside the marked area so it has natural, correct anatomy. Keep everything else exactly as it is.",
+        0,
+        "randomize",
+        "medium",
+        "auto",
+        "auto",
+        1,
+        "gpt-image-1",
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "prompt": "Fix the hand inside the marked area so it has natural, correct anatomy. Keep everything else exactly as it is.",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "quality": "medium",
+        "background": "auto",
+        "size": "auto",
+        "n": 1,
+        "model": "gpt-image-1",
+        "custom_width": 1024,
+        "custom_height": 1024
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 7,
+      "type": "ImageCompositeMasked",
+      "pos": [
+        2362.798828125,
+        406
+      ],
+      "size": [
+        271.64609375,
+        146
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "destination",
+          "name": "destination",
+          "type": "IMAGE",
+          "link": 21
+        },
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "localized_name": "mask",
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 23
+        },
+        {
+          "localized_name": "x",
+          "name": "x",
+          "type": "INT",
+          "widget": {
+            "name": "x"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "y",
+          "name": "y",
+          "type": "INT",
+          "widget": {
+            "name": "y"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "resize_source",
+          "name": "resize_source",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "resize_source"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageCompositeMasked"
+      },
+      "widgets_values": [
+        0,
+        0,
+        true
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "resize_source": true
+      }
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "pos": [
+        2734.444921875,
+        318
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "CinemaKit/fixed_frame_chatgpt"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "CinemaKit/fixed_frame_chatgpt"
+      }
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        -460,
+        0
+      ],
+      "size": [
+        420,
+        360
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Fix a circled area on one frame (Nano Banana or ChatGPT image)",
+      "properties": {},
+      "widgets_values": [
+        "1. Load your take and run once.\n2. In Take Compare press **Mark area** and circle what is wrong on the frame you want. Star that take.\n3. Keep ONE of the two branches and delete or bypass the other, then run.\n\nThese are ComfyUI partner nodes. They need you to be signed in to ComfyUI and they spend your own credits. CinemaKit has no key and sends nothing itself.\n\nThe result is one fixed frame, not a fixed video. Only the circled area is taken from the edit; the rest is your original frame.\n\n**Not run by us:** this workflow was built from the nodes' definitions and has not been tested with paid credits. If it does not work for you, please open an issue."
+      ],
+      "widgets_values_named": {
+        "text": "1. Load your take and run once.\n2. In Take Compare press **Mark area** and circle what is wrong on the frame you want. Star that take.\n3. Keep ONE of the two branches and delete or bypass the other, then run.\n\nThese are ComfyUI partner nodes. They need you to be signed in to ComfyUI and they spend your own credits. CinemaKit has no key and sends nothing itself.\n\nThe result is one fixed frame, not a fixed video. Only the circled area is taken from the edit; the rest is your original frame.\n\n**Not run by us:** this workflow was built from the nodes' definitions and has not been tested with paid credits. If it does not work for you, please open an issue."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      13,
+      1,
+      0,
+      2,
+      0,
+      "VIDEO"
+    ],
+    [
+      14,
+      2,
+      3,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      2,
+      3,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      3,
+      0,
+      4,
+      1,
+      "IMAGE"
+    ],
+    [
+      17,
+      2,
+      2,
+      4,
+      2,
+      "MASK"
+    ],
+    [
+      18,
+      4,
+      0,
+      5,
+      0,
+      "IMAGE"
+    ],
+    [
+      19,
+      2,
+      3,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      2,
+      2,
+      6,
+      1,
+      "MASK"
+    ],
+    [
+      21,
+      2,
+      3,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      22,
+      6,
+      0,
+      7,
+      1,
+      "IMAGE"
+    ],
+    [
+      23,
+      2,
+      2,
+      7,
+      2,
+      "MASK"
+    ],
+    [
+      24,
+      7,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8360655737704918,
+      "offset": [
+        -387.1125536151961,
+        -10.39215686274511
+      ]
+    }
+  },
+  "version": 0.4
+}

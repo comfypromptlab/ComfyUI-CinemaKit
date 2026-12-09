@@ -1,0 +1,276 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        280,
+        280
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "take_1.mp4",
+        "image"
+      ],
+      "title": "Take 1"
+    },
+    {
+      "id": 2,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        330
+      ],
+      "size": [
+        280,
+        280
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "take_2.mp4",
+        "image"
+      ],
+      "title": "Take 2"
+    },
+    {
+      "id": 3,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        660
+      ],
+      "size": [
+        280,
+        280
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "take_3.mp4",
+        "image"
+      ],
+      "title": "Take 3"
+    },
+    {
+      "id": 4,
+      "type": "LoadVideo",
+      "pos": [
+        0,
+        990
+      ],
+      "size": [
+        280,
+        280
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "take_4.mp4",
+        "image"
+      ],
+      "title": "Take 4"
+    },
+    {
+      "id": 5,
+      "type": "CinemaKitTakeCompare",
+      "pos": [
+        340,
+        0
+      ],
+      "size": [
+        1280,
+        1180
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "take_1",
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "name": "take_2",
+          "type": "VIDEO",
+          "link": 2
+        },
+        {
+          "name": "take_3",
+          "type": "VIDEO",
+          "link": 3
+        },
+        {
+          "name": "take_4",
+          "type": "VIDEO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "selected",
+          "type": "VIDEO",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "take_number",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CinemaKitTakeCompare"
+      },
+      "widgets_values": [
+        1,
+        640,
+        300,
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "type": "SaveVideo",
+      "pos": [
+        1680,
+        0
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "cinemakit/selected",
+        "auto",
+        "auto"
+      ],
+      "title": "Save the starred take"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      5,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      2,
+      0,
+      5,
+      1,
+      "VIDEO"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      2,
+      "VIDEO"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      3,
+      "VIDEO"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
